@@ -378,8 +378,8 @@ a.site:hover .site__shot img{transform:scale(1.06);opacity:.8}
 
 /* Contoh lagu */
 .songs-sec{background:var(--blue-50)}
-.songs__inner{display:grid;grid-template-columns:.8fr 2.2fr;gap:36px;align-items:center}
-.songs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.songs__inner{display:grid;grid-template-columns:1fr;gap:36px}
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
 .song{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:opacity .7s ease,transform .7s ease,box-shadow .25s,border-color .25s}
 .song.playing{border-color:var(--gold-500);box-shadow:var(--shadow)}
 .song__top{display:flex;align-items:center;gap:16px;margin-bottom:20px}

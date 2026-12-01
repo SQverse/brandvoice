@@ -76,23 +76,25 @@ var BG_VOLUME  = 0.4;             // volume musik latar (0 - 1)
   // (scroll-target-group + :target-current); di sini cukup menyalin statusnya ke aria-current.
   // Browser lain memakai IntersectionObserver sebagai cadangan.
   var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.btn)'));
-  function markCurrent(current) {
+  // useClass: hanya untuk browser cadangan; browser modern menyorot link lewat :target-current saja.
+  function markCurrent(current, useClass) {
     links.forEach(function (l) {
       var on = l === current;
-      l.classList.toggle("active", on);
+      if (useClass) l.classList.toggle("active", on);
       if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
     });
   }
   if (CSS.supports("scroll-target-group: auto")) {
-    var syncCurrent = function () { markCurrent(nav.querySelector("a:target-current")); };
+    var syncCurrent = function () { markCurrent(nav.querySelector("a:target-current"), false); };
     syncCurrent();
-    document.addEventListener("scrollend", syncCurrent);
+    // Tunggu satu frame: :target-current diperbarui browser setelah scroll selesai
+    document.addEventListener("scrollend", function () { requestAnimationFrame(syncCurrent); });
   } else if ("IntersectionObserver" in window) {
     var sections = links.map(function (l) { return document.querySelector(l.getAttribute("href")); }).filter(Boolean);
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
-          markCurrent(links.filter(function (l) { return l.getAttribute("href") === "#" + e.target.id; })[0]);
+          markCurrent(links.filter(function (l) { return l.getAttribute("href") === "#" + e.target.id; })[0], true);
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
